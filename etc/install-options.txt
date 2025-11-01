@@ -1,10 +1,10 @@
 Editor Option: VIM
 Custom Editor Path: 
-Default Branch Option:  
+Default Branch Option: main
 Path Option: Cmd
 SSH Option: OpenSSH
 Tortoise Option: false
-CURL Option: WinSSL
+CURL Option: OpenSSL
 CRLF Option: CRLFAlways
 Bash Terminal Option: MinTTY
 Git Pull Behavior Option: Merge
