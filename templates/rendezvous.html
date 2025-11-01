@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Client - Banque Populaire</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #2b6cb0 0%, #2c5282 100%);
+            min-height: 100vh;
+        }
+        
+        /* HEADER */
+        .header {
+            background: white;
+            padding: 24px 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.09);
+            text-align: center;
+        }
+        .logo {
+            color: #ff6b35;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        .subtitle {
+            color: #64748b;
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+        
+        /* CONTAINER */
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        /* TABS NAVIGATION */
+        .tabs-container {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(44,82,130,0.17);
+            animation: fade-in 0.6s;
+        }
+        @keyframes fade-in {
+            from { opacity:0; transform: translateY(20px);}
+            to { opacity:1; transform: translateY(0);}
+        }
+        .tabs-nav {
+            display: flex;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .tab-button {
+            flex: 1;
+            padding: 20px;
+            background: transparent;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .tab-button:hover {
+            background: #f8fafc;
+            color: #1e293b;
+        }
+        .tab-button.active {
+            color: #ff6b35;
+            background: white;
+        }
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+        }
+        
+        /* TAB CONTENT */
+        .tab-content {
+            display: none;
+            padding: 40px;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* ALERTS */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 4px solid #10b981;
+        }
+        .alert-danger {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 4px solid #ef4444;
+        }
+        
+        /* INFO BOX */
+        .info-box {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            border-left: 4px solid #3b82f6;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            color: #1e3a8a;
+        }
+        .info-box strong {
+            color: #1e40af;
+        }
+        
+        /* FORMS */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        .form-label .required {
+            color: #ef4444;
+        }
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: #ff6b35;
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+        select.form-control {
+            cursor: pointer;
+        }
+        
+        /* BUTTONS */
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.3);
+        }
+        .btn-search {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .btn-search:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #64748b;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+        .btn-back:hover {
+            background: #475569;
+            transform: translateY(-2px);
+        }
+        
+        /* RESULT SECTION */
+        .result-section {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #e5e7eb;
+        }
+        .status-header {
+            text-align: center;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        .status-en_attente {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+        }
+        .status-confirme {
+            background: linear-gradient(135deg, #d1fae5, #6ee7b7);
+        }
+        .status-refuse {
+            background: linear-gradient(135deg, #fee2e2, #fca5a5);
+        }
+        .status-reporte {
+            background: linear-gradient(135deg, #dbeafe, #93c5fd);
+        }
+        .status-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+        .status-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1e293b;
+        }
+        .status-subtext {
+            font-size: 16px;
+            margin-top: 8px;
+            opacity: 0.8;
+        }
+        .reference-box {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border: 3px dashed #f59e0b;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            margin: 25px 0;
+        }
+        .reference-code {
+            font-size: 28px;
+            font-weight: bold;
+            color: #b45309;
+            letter-spacing: 2px;
+            font-family: 'Courier New', monospace;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        .info-card {
+            background: #f9fafb;
+            padding: 18px;
+            border-radius: 12px;
+            border-left: 4px solid #ff6b35;
+        }
+        .info-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #6b7280;
+            margin-bottom: 6px;
+        }
+        .info-value {
+            font-size: 1.05rem;
+            color: #111827;
+            font-weight: 500;
+        }
+        
+        /* FOOTER */
+        .footer {
+            background: rgba(255,255,255,0.13);
+            color: #fff;
+            text-align: center;
+            padding: 18px 0;
+            font-size: 0.95rem;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .tab-button {
+                font-size: 0.95rem;
+                padding: 15px;
+            }
+            .tab-content {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">Banque Populaire</div>
+        <div class="subtitle">Espace Client</div>
+    </div>
+
+    <div class="container">
+        <div class="tabs-container">
+            <!-- TABS NAVIGATION -->
+            <div class="tabs-nav">
+                <button class="tab-button active" onclick="switchTab('prendre')">
+                    📅 Prendre rendez-vous
+                </button>
+                <button class="tab-button" onclick="switchTab('consulter')">
+                    🔍 Consulter mon rendez-vous
+                </button>
+            </div>
+
+            <!-- TAB 1: PRENDRE RENDEZ-VOUS -->
+            <div id="tab-prendre" class="tab-content active">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <div class="info-box">
+                    <strong>ℹ️ Information :</strong> Votre demande sera traitée sous 24-48h. Vous recevrez une notification de confirmation.
+                </div>
+
+                <form method="POST" action="{{ url_for('rendez_vous') }}">
+                    <input type="hidden" name="action" value="prendre">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Nom <span class="required">*</span></label>
+                            <input type="text" class="form-control" name="nom" placeholder="Votre nom" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Prénom <span class="required">*</span></label>
+                            <input type="text" class="form-control" name="prenom" placeholder="Votre prénom" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Email <span class="required">*</span></label>
+                            <input type="email" class="form-control" name="email" placeholder="exemple@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Téléphone <span class="required">*</span></label>
+                            <input type="tel" class="form-control" name="telephone" placeholder="06XXXXXXXX" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Date souhaitée <span class="required">*</span></label>
+                            <input type="date" class="form-control" name="date" id="dateInput" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Heure souhaitée <span class="required">*</span></label>
+                            <select class="form-control" name="heure" required>
+                                <option value="">Choisir une heure</option>
+                                <option value="09:00">09:00</option>
+                                <option value="09:30">09:30</option>
+                                <option value="10:00">10:00</option>
+                                <option value="10:30">10:30</option>
+                                <option value="11:00">11:00</option>
+                                <option value="11:30">11:30</option>
+                                <option value="14:00">14:00</option>
+                                <option value="14:30">14:30</option>
+                                <option value="15:00">15:00</option>
+                                <option value="15:30">15:30</option>
+                                <option value="16:00">16:00</option>
+                                <option value="16:30">16:30</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Motif du rendez-vous <span class="required">*</span></label>
+                        <select class="form-control" name="motif" required>
+                            <option value="">Sélectionnez un motif</option>
+                            <option value="Ouverture de compte">Ouverture de compte</option>
+                            <option value="Demande de crédit">Demande de crédit</option>
+                            <option value="Problème de carte bancaire">Problème de carte bancaire</option>
+                            <option value="Consultation financière">Consultation financière</option>
+                            <option value="Réclamation">Réclamation</option>
+                            <option value="Autre">Autre</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        ✅ Envoyer ma demande
+                    </button>
+                </form>
+
+                <div style="text-align: center;">
+                    <a href="{{ url_for('index') }}" class="btn-back">← Retour à l'accueil</a>
+                </div>
+            </div>
+
+            <!-- TAB 2: CONSULTER RENDEZ-VOUS -->
+            <div id="tab-consulter" class="tab-content">
+                <div class="info-box">
+                    <strong>🔍 Recherche :</strong> Entrez votre code de référence et votre email pour consulter votre rendez-vous.
+                </div>
+
+                <form method="POST" action="{{ url_for('rendez_vous') }}">
+                    <input type="hidden" name="action" value="consulter">
+                    
+                    <div class="form-group">
+                        <label class="form-label">📋 Code de référence <span class="required">*</span></label>
+                        <input type="text" class="form-control" name="reference" 
+                               placeholder="Ex: RDV20241013A3F2B9" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">📧 Email <span class="required">*</span></label>
+                        <input type="email" class="form-control" name="email_recherche" 
+                               placeholder="votre.email@exemple.com" required>
+                    </div>
+                    
+                    <button type="submit" class="btn-search">
+                        🔍 Rechercher mon rendez-vous
+                    </button>
+                </form>
+
+                {% if rdv %}
+                <div class="result-section">
+                    <div class="status-header status-{{ rdv.statut }}">
+                        <div class="status-icon">
+                            {% if rdv.statut == 'en_attente' %}⏳
+                            {% elif rdv.statut == 'confirme' %}✅
+                            {% elif rdv.statut == 'refuse' %}❌
+                            {% elif rdv.statut == 'reporte' %}📅
+                            {% endif %}
+                        </div>
+                        <div class="status-text">
+                            {% if rdv.statut == 'en_attente' %}EN ATTENTE DE CONFIRMATION
+                            {% elif rdv.statut == 'confirme' %}RENDEZ-VOUS CONFIRMÉ
+                            {% elif rdv.statut == 'refuse' %}RENDEZ-VOUS REFUSÉ
+                            {% elif rdv.statut == 'reporte' %}RENDEZ-VOUS REPORTÉ
+                            {% endif %}
+                        </div>
+                        <div class="status-subtext">
+                            {% if rdv.statut == 'en_attente' %}Votre demande est en cours de traitement
+                            {% elif rdv.statut == 'confirme' %}Présentez-vous à l'heure à l'agence
+                            {% elif rdv.statut == 'refuse' %}Veuillez contacter l'agence
+                            {% elif rdv.statut == 'reporte' %}Nous vous contacterons prochainement
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="reference-box">
+                        <div style="font-size: 14px; color: #78350f; margin-bottom: 8px;">
+                            Référence du rendez-vous
+                        </div>
+                        <div class="reference-code">{{ rdv.reference }}</div>
+                    </div>
+
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <div class="info-label">👤 Client</div>
+                            <div class="info-value">{{ rdv.prenom }} {{ rdv.nom }}</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-label">📅 Date</div>
+                            <div class="info-value">{{ rdv.date_rdv.strftime('%d/%m/%Y') }}</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-label">🕐 Heure</div>
+                            <div class="info-value">{{ rdv.heure_rdv }}</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-label">📝 Motif</div>
+                            <div class="info-value">{{ rdv.motif }}</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-label">📧 Email</div>
+                            <div class="info-value">{{ rdv.email }}</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-label">📱 Téléphone</div>
+                            <div class="info-value">{{ rdv.telephone }}</div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <div style="text-align: center;">
+                    <a href="{{ url_for('index') }}" class="btn-back">← Retour à l'accueil</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        &copy; 2025 Banque Populaire - Tous droits réservés
+    </div>
+
+    <script>
+        // Définir la date minimum à aujourd'hui
+        const dateInput = document.getElementById('dateInput');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+
+        // Fonction pour changer d'onglet
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById('tab-' + tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Si un rendez-vous est trouvé, basculer sur l'onglet consultation
+        {% if rdv %}
+        document.getElementById('tab-consulter').classList.add('active');
+        document.getElementById('tab-prendre').classList.remove('active');
+        document.querySelectorAll('.tab-button')[0].classList.remove('active');
+        document.querySelectorAll('.tab-button')[1].classList.add('active');
+        {% endif %}
+    </script>
+</body>
+</html>

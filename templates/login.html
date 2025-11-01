@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion Admin - Banque Populaire</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #2b6cb0 0%, #2c5282 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            background: white;
+            padding: 24px 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.09);
+            text-align: center;
+        }
+        .logo {
+            color: #ff6b35;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        .subtitle {
+            color: #64748b;
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .login-container {
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(44,82,130,0.17);
+            overflow: hidden;
+            max-width: 450px;
+            width: 100%;
+            animation: slideUp 0.5s;
+        }
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .login-header {
+            background: linear-gradient(135deg, #64748b, #475569);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .login-icon {
+            font-size: 70px;
+            margin-bottom: 15px;
+        }
+        .login-header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+        .login-header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        .login-body {
+            padding: 40px 35px;
+        }
+        .alert {
+            padding: 14px 18px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 4px solid #10b981;
+        }
+        .alert-danger {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 4px solid #ef4444;
+        }
+        .alert-warning {
+            background: #fef3c7;
+            color: #78350f;
+            border-left: 4px solid #f59e0b;
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+        .input-wrapper {
+            position: relative;
+        }
+        .input-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            color: #94a3b8;
+        }
+        .form-control {
+            width: 100%;
+            padding: 15px 15px 15px 50px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: #ff6b35;
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+        .btn-login {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.3);
+        }
+        .btn-login:active {
+            transform: translateY(0);
+        }
+        .login-footer {
+            text-align: center;
+            padding: 25px 35px 35px;
+            border-top: 1px solid #e2e8f0;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 10px 20px;
+            background: transparent;
+            color: #64748b;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-back:hover {
+            background: #f1f5f9;
+            color: #475569;
+        }
+        .security-info {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+            color: #1e3a8a;
+            text-align: center;
+        }
+        .footer {
+            background: rgba(255,255,255,0.13);
+            color: #fff;
+            text-align: center;
+            padding: 18px 0;
+            font-size: 0.95rem;
+        }
+        @media (max-width: 500px) {
+            .login-body {
+                padding: 30px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">Banque Populaire</div>
+        <div class="subtitle">Administration</div>
+    </div>
+
+    <div class="main-content">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="login-icon">🔐</div>
+                <h1>Espace Administration</h1>
+                <p>Accès réservé aux administrateurs</p>
+            </div>
+
+            <div class="login-body">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <div class="security-info">
+                    🔒 Connexion sécurisée - Vos données sont protégées
+                </div>
+
+                <form method="POST" action="{{ url_for('login') }}">
+                    <div class="form-group">
+                        <label class="form-label">Nom d'utilisateur</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">👤</span>
+                            <input type="text" class="form-control" name="username" 
+                                   placeholder="Entrez votre nom d'utilisateur" required autofocus>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Mot de passe</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">🔑</span>
+                            <input type="password" class="form-control" name="password" 
+                                   placeholder="Entrez votre mot de passe" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-login">
+                        🔓 Se connecter
+                    </button>
+                </form>
+            </div>
+
+            <div class="login-footer">
+                <a href="{{ url_for('index') }}" class="btn-back">
+                    ← Retour à l'accueil
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        &copy; 2025 Banque Populaire - Tous droits réservés
+    </div>
+</body>
+</html>

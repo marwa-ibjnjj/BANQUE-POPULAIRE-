@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil - Banque Populaire</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #2b6cb0 0%, #2c5282 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            background: white;
+            padding: 24px 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.09);
+            text-align: center;
+        }
+        .logo {
+            color: #ff6b35;
+            font-size: 2.3rem;
+            font-weight: bold;
+            letter-spacing: -1px;
+        }
+        .subtitle {
+            color: #64748b;
+            font-size: 1.15rem;
+            margin-top: 8px;
+        }
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card {
+            background: rgba(255,255,255,0.98);
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(44,82,130,0.17);
+            padding: 48px 36px;
+            margin: 32px 0;
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+            animation: fade-in 1s;
+        }
+        .card h1 {
+            font-size: 2rem;
+            color: #1a365d;
+            margin-bottom: 18px;
+        }
+        .card p {
+            color: #64748b;
+            font-size: 1.05rem;
+            margin-bottom: 30px;
+        }
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+        .btn {
+            padding: 18px 0;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            box-shadow: 0 5px 16px rgba(255,107,53,0.1);
+            transition: transform 0.18s, box-shadow 0.18s;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            display: block;
+        }
+        .btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 12px 32px rgba(255,107,53,0.13);
+        }
+        .btn-admin {
+            background: linear-gradient(135deg, #64748b, #475569) !important;
+        }
+        .footer {
+            background: rgba(255,255,255,0.13);
+            color: #fff;
+            text-align: center;
+            padding: 18px 0;
+            font-size: 0.95rem;
+        }
+        @keyframes fade-in {
+            from { opacity:0; transform: translateY(40px);}
+            to { opacity:1; transform: translateY(0);}
+        }
+        @media (max-width: 600px) {
+            .card {padding: 28px 20px;}
+            .btn {font-size: 1rem; padding: 16px 0;}
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">Banque Populaire</div>
+        <div class="subtitle">Bienvenue sur la plateforme de prise de rendez-vous</div>
+    </div>
+
+    <div class="main-content">
+        <div class="card">
+            <h1>Choisissez votre espace</h1>
+            <p>Accédez à votre espace en un clic</p>
+            <div class="btn-group">
+                <a href="{{ url_for('rendez_vous') }}" class="btn">
+                    Espace Client
+                    <br>
+                    <small style="font-size: 0.85em; opacity: 0.9;">Prendre ou consulter un rendez-vous</small>
+                </a>
+                
+                <a href="{{ url_for('login') }}" class="btn btn-admin">
+                    Espace Administration
+                    <br>
+                    <small style="font-size: 0.85em; opacity: 0.9;">Accès réservé aux administrateurs</small>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        &copy; 2025 Banque Populaire - Tous droits réservés
+    </div>
+</body>
+</html>
